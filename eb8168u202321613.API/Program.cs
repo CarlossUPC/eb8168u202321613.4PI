@@ -1,6 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
+using FirstStudent.API.Assets.Application.Internal.CommandServices;
+using FirstStudent.API.Assets.Application.Internal.QueryServices;
+using FirstStudent.API.Assets.Application.Services;
 using FirstStudent.API.Assets.Domain.Repositories;
 using FirstStudent.API.Assets.Infrastructure.Persistence.EFC.Repositories;
 
@@ -58,6 +61,12 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 // Assets bounded context.
 builder.Services.AddScoped<IBusRepository, BusRepository>();
+
+builder.Services.AddScoped<
+    IBusCommandService, BusCommandService>();
+
+builder.Services.AddScoped<
+    IBusQueryService, BusQueryService>();
 
 // Operations bounded context.
 builder.Services.AddScoped<
